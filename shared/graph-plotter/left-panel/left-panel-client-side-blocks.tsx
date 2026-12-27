@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { styled } from "styled-components";
 
 import { useChartCollection } from "../charting";
+import { stackedLayout } from "../layout";
 import { PlotAreaForm } from "../plot-area-form";
 import { ChartListItem } from "./chart-list-item";
 
@@ -41,6 +42,14 @@ const ChartList = styled.div`
   margin-right: -15px;
   padding-right: 10px;
   overflow: scroll;
+
+  @container ${stackedLayout} {
+    flex: none;
+    max-height: 10rem;
+    margin-right: -5px;
+    padding-right: 0;
+    overflow: auto;
+  }
 `;
 
 export function LeftPanelClientSideBlocks() {

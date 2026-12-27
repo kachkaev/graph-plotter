@@ -8,6 +8,7 @@ import {
   type RawChartConfig,
   useChartCollection,
 } from "./charting";
+import { stackedLayout } from "./layout";
 import { plotBorderRadius } from "./plot";
 import { Button } from "./shared/button";
 import { Input } from "./shared/input";
@@ -18,15 +19,26 @@ const Wrapper = styled.div``;
 const MainRow = styled.div`
   padding: 10px 0 0 0;
   display: flex;
+
+  @container ${stackedLayout} {
+    flex-direction: column;
+    gap: 10px;
+  }
 `;
 
 const ErrorRow = styled.div`
+  max-width: 100%;
   margin-left: auto;
   padding-top: 5px;
 `;
 
 const ErrorMessage = styled.div`
   margin-left: -70px;
+
+  @container ${stackedLayout} {
+    margin-left: 0;
+    overflow-wrap: anywhere;
+  }
 `;
 
 const ErrorHint = styled.span`
@@ -40,6 +52,10 @@ const SectionBeforePlotArea = styled.div`
   padding-right: 15px;
   display: flex;
   justify-content: flex-end;
+
+  @container ${stackedLayout} {
+    padding-right: ${plotBorderRadius}px;
+  }
 `;
 
 const NumberOfPointsLabel = styled.label`
@@ -57,12 +73,14 @@ const NumberOfPointsInput = styled(NumericInput)`
 const SectionUnderPlotArea = styled.div`
   display: flex;
   flex-shrink: 0;
+  max-width: 100%;
   padding: 0 ${plotBorderRadius}px;
   box-sizing: border-box;
 `;
 
 const FormulaInput = styled(Input)`
   flex-grow: 1;
+  min-width: 0;
   margin-right: 10px;
 `;
 

@@ -2,6 +2,8 @@ import dynamic from "next/dynamic";
 import { useTranslation } from "react-i18next";
 import { styled } from "styled-components";
 
+import { stackedLayout } from "./layout";
+
 const LeftPanelClientSideBlocks = dynamic(
   async () => {
     const mod = await import("./left-panel/left-panel-client-side-blocks");
@@ -19,6 +21,12 @@ const Wrapper = styled.div`
   max-height: 100%;
   align-items: stretch;
   flex-direction: column;
+
+  @container ${stackedLayout} {
+    flex: none;
+    max-height: none;
+    padding-right: 0;
+  }
 `;
 
 const AppName = styled.h1`

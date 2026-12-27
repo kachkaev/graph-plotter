@@ -4,6 +4,7 @@ import { I18nextProvider } from "react-i18next";
 import { styled } from "styled-components";
 
 import { App } from "../shared/graph-plotter";
+import { desktopWidth } from "../shared/graph-plotter/layout";
 import { i18next } from "../shared/i18n";
 import { PageMetadata } from "../shared/page-metadata";
 
@@ -33,7 +34,9 @@ type VkPageProps = {
 };
 
 const Wrapper = styled.div`
-  height: 100%;
+  container: plotter / inline-size;
+  min-height: 100%;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -50,7 +53,7 @@ export default function VkPage({ locale }: VkPageProps) {
     <I18nextProvider i18n={i18n}>
       <PageMetadata />
       <Wrapper>
-        <App width={755} height={570} />
+        <App width={desktopWidth} height={570} />
       </Wrapper>
     </I18nextProvider>
   );
