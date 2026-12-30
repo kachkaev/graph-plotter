@@ -3,8 +3,7 @@ import * as React from "react";
 import { I18nextProvider } from "react-i18next";
 import { styled } from "styled-components";
 
-import { App } from "../shared/graph-plotter";
-import { desktopWidth } from "../shared/graph-plotter/layout";
+import { App, desktopWidth } from "../shared/graph-plotter";
 import { i18next } from "../shared/i18n";
 import { PageMetadata } from "../shared/page-metadata";
 

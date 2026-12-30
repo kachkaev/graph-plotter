@@ -8,6 +8,8 @@ import { LeftPanel } from "./graph-plotter/left-panel";
 import { Plot } from "./graph-plotter/plot";
 import { PlotAreaProvider } from "./graph-plotter/plot-area";
 
+export { desktopWidth } from "./graph-plotter/layout";
+
 const BottomPanel = dynamic<BottomPanelProps>(
   async () => {
     const mod = await import("./graph-plotter/bottom-panel");
