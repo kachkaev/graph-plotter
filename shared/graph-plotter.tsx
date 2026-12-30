@@ -3,9 +3,12 @@ import { styled } from "styled-components";
 
 import type { BottomPanelProps } from "./graph-plotter/bottom-panel";
 import { ChartCollectionProvider } from "./graph-plotter/charting";
+import { stackedLayout } from "./graph-plotter/layout";
 import { LeftPanel } from "./graph-plotter/left-panel";
 import { Plot } from "./graph-plotter/plot";
 import { PlotAreaProvider } from "./graph-plotter/plot-area";
+
+export { desktopWidth } from "./graph-plotter/layout";
 
 const BottomPanel = dynamic<BottomPanelProps>(
   async () => {
@@ -19,11 +22,26 @@ const BottomPanel = dynamic<BottomPanelProps>(
 const bottomPanelMinHeight = 80;
 const leftPanelMinWidth = 250;
 
-const Wrapper = styled.div``;
+const Wrapper = styled.div<{ $canvasSize: number }>`
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 
-const TopHalf = styled.div`
+  @container ${stackedLayout} {
+    max-width: min(100%, ${(props) => props.$canvasSize + 30}px);
+    padding: 15px;
+  }
+`;
+
+const TopHalf = styled.div<{ $canvasSize: number }>`
   display: flex;
-  flex-direction: row;
+  height: ${(props) => props.$canvasSize}px;
+
+  @container ${stackedLayout} {
+    flex-direction: column;
+    gap: 15px;
+    height: auto;
+  }
 `;
 
 export function App({ width, height }: { width: number; height: number }) {
@@ -35,10 +53,12 @@ export function App({ width, height }: { width: number; height: number }) {
   return (
     <PlotAreaProvider>
       <ChartCollectionProvider>
-        <Wrapper style={{ width, height }}>
-          <TopHalf style={{ height: canvasSize }}>
+        <Wrapper $canvasSize={canvasSize} style={{ width, minHeight: height }}>
+          <TopHalf $canvasSize={canvasSize}>
             <LeftPanel />
-            <Plot style={{ width: canvasSize, height: canvasSize }} />
+            <Plot
+              style={{ width: canvasSize, maxWidth: "100%", aspectRatio: "1" }}
+            />
           </TopHalf>
           <BottomPanel plotAreaWidth={canvasSize} />
         </Wrapper>
